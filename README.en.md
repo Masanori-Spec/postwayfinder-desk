@@ -1,8 +1,10 @@
-# PostWayfinder Desk — v0.1.0 development preview
+# PostWayfinder Desk — v1.0.0
 
-[日本語](README.md) · [MIT License](LICENSE)
+[Download the formal ZIP](PostWayfinderDesk-v1.0.0.zip) · [SHA-256 sidecar](PostWayfinderDesk-v1.0.0.zip.sha256)
 
-An independent local research workspace for source URLs, personal notes, scoped searching and citation organization. Japanese is the default; the interface switches to English. **No real X body retrieval, full articles, global anonymous X search, remote profile data or embeds are provided.** An authorized free anonymous route was not established, and the X Developer Agreement restricts using Licensed Material to create a substitute or similar service. This tool is not an X client, alternative service, scraper or access bypass.
+[日本語](README.md) · [MIT License](LICENSE) · [Successful Chromium CI](https://github.com/Masanori-Spec/postwayfinder-desk/actions/runs/52280564570)
+
+An independent local research workspace for source URLs, personal notes, scoped searching and citation organization. Japanese is the default; the interface switches to English. v1.0.0 is the first formal local-workspace release after all 10 real Chromium acceptance checkpoints passed. All runtime, tests and synthetic content are byte-identical to the passing development archive. **No real X body retrieval, full articles, global anonymous X search, remote profile data or embeds are provided.** An authorized free anonymous route was not established, and the X Developer Agreement restricts using Licensed Material to create a substitute or similar service. This tool is not an X client, alternative service, scraper or access bypass.
 
 ## What works within the product scope
 
@@ -15,7 +17,7 @@ An independent local research workspace for source URLs, personal notes, scoped 
 
 ## Start locally
 
-[Download development ZIP](PostWayfinderDesk-v0.1.0-dev.zip) · [SHA-256 checksum](PostWayfinderDesk-v0.1.0-dev.zip.sha256). Extract and run inside PostWayfinderDesk (or a complete source checkout). Compare the external SHA-256 archive checksum and the internal RELEASE-MANIFEST.sha256 file for byte integrity, not a digital signature.
+Extract this archive and run inside PostWayfinderDesk (or a complete source checkout). Compare the external SHA-256 archive checksum and the internal RELEASE-MANIFEST.sha256 file for byte integrity, not a digital signature.
 
 ~~~sh
 python3 tools/serve.py --port 8764
@@ -35,8 +37,12 @@ Open http://127.0.0.1:8764/ in a supported preinstalled Chromium browser. Window
 
 - **48 Node tests pass**: strict canonical reference parsing and unsupported guesses refused, key dedupe, metadata-only schema, folders/tags/history, backup integrity and conflict contract, 2,000 references compared against independent local substring expectations, disabled real providers and zero fetch calls, synthetic retry/cancellation, seven JA/EN view constructors in empty and populated states, safe text and link scope isolation.
 - **11 localhost HTTP files** match bytes and MIME; restrictive identical CSP on both module pages (script/connect self, frame none), no-referrer and DNS prefetch off headers.
-- **Actual Chromium acceptance is OPEN.** The cloud has no preinstalled executable; the local script exits 77. The provided official standard hosted public GitHub Actions configuration runs the exact development distribution after external SHA and internal member manifest verification. It includes real local interactions, metadata-only backup and restore/previous snapshot, IndexedDB two-tab conflict, synthetic demo failures, 42 width/language/route combinations (320/390/768 CSS px), 390px label/keyboard checks, actual 2,000-reference × 50-query independent oracle performance, zero unexpected outbound requests. Deliberately clicked fabricated original links are intercepted and aborted before network; no real X or Google page is retrieved during testing.
-- Actual browser screenshots, physical iPhone, other browsers and manual screen-reader checks are not yet verified. Live X search/reading is excluded from the product, not merely an untested feature.
+- **Actual Chromium 151.0.7922.34 PASS (10/10 checkpoints).** Canonical fabricated references and duplicate/host refusal, local keyword/phrase/folder/handle search and citation text, displayed human-click-only external query, original synthetic article/search and simulated failure/retry/cancel, local open-request history opt-out/clear, independently hash-checked metadata backup and separate-context restore/previous snapshot, actual two-tab IndexedDB conflict with unsaved export and first-writer reload all passed.
+- **42/42 responsive cases** (seven routes × JA/EN × 320/390/768 CSS pixels) had content width exactly equal to viewport, all root overflow visible. 14 390px accessible-name views and keyboard tested. Real 2,000-reference browser corpus and 50/50 independent oracle searches passed; build/validate 38 ms, total 50 searches 1248 ms (single synthetic CI observation, not a performance guarantee).
+- Zero external requests sent, unexpected outbound attempts and page errors. Two deliberate fabricated-original click attempts were intercepted and aborted before network; no real X or Google page was accessed or retrieved.
+- CI screenshots were captured but not manually inspected. Physical iPhone, other browsers, real touch, manual screen-reader checks, real customer/maximum workloads remain untested. Live X retrieval and global search are deliberately excluded, not merely untested features.
+
+Actual browser result (ZIP: PostWayfinderDesk/docs/evidence/browser-e2e-verified.json) · CI gate (ZIP: PostWayfinderDesk/docs/CI-BROWSER-GATE.md) · Byte-identical runtime/test comparison (ZIP: PostWayfinderDesk/docs/evidence/formal-runtime-match.json)
 
 ~~~sh
 node --test tests/*.test.js
@@ -44,7 +50,7 @@ python3 tools/check_http.py
 POSTWAYFINDER_CHROMIUM=/path/to/preinstalled/chromium python3 tests/browser_e2e.py --out ../new-browser-e2e
 ~~~
 
-No automatic install in the browser script. The official public standard runner workflow uses Ubuntu 24.04, timeout 20 minutes, contents:read, no caches, paid/larger runners or uploaded artifacts. It installs only the official Playwright test dependency and its official Chromium for test execution; runtime has no dependencies. Keep development status until the actual browser gate passes.
+No automatic install in the browser script. The official public standard runner workflow uses Ubuntu 24.04, timeout 20 minutes, contents:read, no caches, paid/larger runners or uploaded artifacts. It installs only the official Playwright test dependency and its official Chromium for test execution; runtime has no dependencies. The development runtime/test suite passed. The new formal-distribution workflow prioritizes the formal ZIP and verifies its SHA-256 sidecar and manifest without falling back to an older dev ZIP. Its packaging-specific rerun is prepared.
 
 ## Research and architecture
 

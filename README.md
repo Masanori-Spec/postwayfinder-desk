@@ -1,8 +1,10 @@
-# PostWayfinder Desk — v0.1.0 開発版
+# PostWayfinder Desk — v1.0.0 正式版
 
-[English](README.en.md) · [MIT License](LICENSE)
+[正式版ZIPをダウンロード](PostWayfinderDesk-v1.0.0.zip) · [SHA-256照合](PostWayfinderDesk-v1.0.0.zip.sha256)
 
-**公開資料へのリンク、自分の注釈、検索と引用整理を一つのローカル資料机に。** 日本語を初期表示とし、英語に切り替えられる独立した調査ワークスペースです。
+[English](README.en.md) · [MIT License](LICENSE) · [実Chromium CI成功](https://github.com/Masanori-Spec/postwayfinder-desk/actions/runs/52280564570)
+
+**公開資料へのリンク、自分の注釈、検索と引用整理を一つのローカル資料机に。** 日本語を初期表示とし、英語に切り替えられる独立した調査ワークスペースです。v1.0.0は公式Chromiumで全10項目の実ブラウザ受入を完走した初回正式版。合格開発ZIPとアプリ本体・テスト・合成資料の全byte一致を確認しています。
 
 ## 最初に：できることとできないこと
 
@@ -18,7 +20,7 @@
 
 ## 起動
 
-[開発版ZIPをダウンロード](PostWayfinderDesk-v0.1.0-dev.zip) · [SHA-256照合ファイル](PostWayfinderDesk-v0.1.0-dev.zip.sha256)。展開後PostWayfinderDeskディレクトリで実行します。リポジトリの全ソースcheckoutでも可。外部SHA-256 sidecarと内部 RELEASE-MANIFEST.sha256 を用意しています（byte整合であり電子署名ではありません）。
+このZIPを展開し、PostWayfinderDeskディレクトリで実行します。リポジトリの全ソースcheckoutでも可。外部SHA-256 sidecarと内部 RELEASE-MANIFEST.sha256 を用意しています（byte整合であり電子署名ではありません）。
 
 ~~~sh
 python3 tools/serve.py --port 8764
@@ -38,8 +40,12 @@ Windowsでは Python が事前導入済みなら python tools/serve.py --port 87
 
 - Node **48テスト合格**：19種類の非対応URL拒否を含むURL正規化・重複・厳格なmetadata-only schema・フォルダ/タグ/履歴・バックアップhash・競合契約・2,000合成参照の独立検索照合・外部provider完全無効かつfetch 0・合成検索の失敗/再試行/取消・日英7画面の空/登録済み状態・リンクと本文の分離。
 - localhost HTTP **11ファイル**の完全byteとMIME、同一制限CSP（script/connect self、frame none）、referrer no-referrer、DNS prefetch禁止headerを確認。
-- **実Chromium受入は未達。** dot cloud に事前導入済み実行ファイル本体がなく、起動脚本は終了77。公式標準無料GitHub Actionsで検証できる脚本を準備しました。7画面×2言語×320/390/768px、390pxラベル/キー操作、実IndexedDB/バックアップ/復元/複数タブ、全ローカル検索、合成故障、2,000件×50検索の実ブラウザ独立照合を予定。外部URLの本物の閲覧は試験せず、架空URLの明示クリックのみブラウザ内で遮断し、プログラム的なアクセスは一切送信しません。
-- 実機iPhone、他ブラウザ、スクリーンリーダー手動評価、顧客需要は未検証。実X検索/閲覧機能は未検証というより**提供対象外**です。
+- **実Chromium 151.0.7922.34で10/10項目合格。** 3種類の架空URL登録/正規化/重複拒否、ローカルキーワード・引用句・分類検索、引用整理、本人が選ぶ外部リンクとquery表示、完全合成記事・模擬障害/再試行/取消、クリック履歴無効化・消去、独立hash確認付き別context復元・前回snapshot復旧、実IndexedDB 2タブ競合と未保存backup/再読込が成功。
+- 7画面×日英×320/390/768 CSS px＝42/42組で内容幅＝viewport幅、root overflow visible（隠蔽なし）。390pxの14画面アクセシブル名とキー操作を確認。2,000件と50検索の実ブラウザ独立正解照合が50/50（生成/検証38ms・検索総計1248ms、単一合成CI実測で性能保証ではありません）。
+- 外部送信0、不意の外部request0、page error0。テストで明示的に操作した架空原典リンク2回もブラウザ内で送信前遮断。実X/Googleページは取得・閲覧していません。
+- CI画面画像は取得されましたが人間による目視未実施。物理iPhone、Safari/Firefox、実タッチ、スクリーンリーダー手動評価、実顧客/最大負荷は未検証。実Xの本文・全体検索は**引き続き提供対象外**です。原典/検索外部導線と自分の資料整理が本作の機能範囲です。
+
+実受入JSON証跡 (ZIP: PostWayfinderDesk/docs/evidence/browser-e2e-verified.json) · CI詳細 (ZIP: PostWayfinderDesk/docs/CI-BROWSER-GATE.md) · 合格版とのbyte一致 (ZIP: PostWayfinderDesk/docs/evidence/formal-runtime-match.json)
 
 ~~~sh
 node --test tests/*.test.js
@@ -47,7 +53,7 @@ python3 tools/check_http.py
 POSTWAYFINDER_CHROMIUM=/path/to/preinstalled/chromium python3 tests/browser_e2e.py --out ../new-browser-e2e
 ~~~
 
-最後のコマンドは事前導入済みChromiumとPython Playwrightが必要です。自動導入はしません。公式CIは公開標準 ubuntu-24.04 のみ、timeout20分、contents:read、キャッシュ/有料runner/artifact uploadなし。外部SHAと内部manifestを照合して正確な開発ZIPを展開します。CIの成功前は正式版にしません。
+最後のコマンドは事前導入済みChromiumとPython Playwrightが必要です。自動導入はしません。公式CIは公開標準 ubuntu-24.04 のみ、timeout20分、contents:read、キャッシュ/有料runner/artifact uploadなし。外部SHAと内部manifestを照合して正確な開発ZIPを展開します。開発版の実Chromium CIは成功済み。正式ZIPを優先してSHA sidecar・全member manifestを照合する正式配布専用CIを再実行できる状態です。旧dev ZIPには自動後退しません。
 
 ## 仕様・一次資料
 
