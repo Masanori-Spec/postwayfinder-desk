@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
-      - name: Check out development source
+      - name: Check out formal source
         uses: actions/checkout@v6
         with:
           persist-credentials: false
@@ -29,15 +29,15 @@ jobs:
         uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - name: Verify and select development v0.1.0 source (ZIP or full checkout)
+      - name: Verify and select formal v1.0.0 source (ZIP or full checkout)
         run: |
           python - <<'PY'
           import hashlib, json, os, re, stat, zipfile
           from pathlib import Path, PurePosixPath
 
           root = Path(os.environ["GITHUB_WORKSPACE"])
-          archive = root / "PostWayfinderDesk-v0.1.0-dev.zip"
-          checksum = root / "PostWayfinderDesk-v0.1.0-dev.zip.sha256"
+          archive = root / "PostWayfinderDesk-v1.0.0.zip"
+          checksum = root / "PostWayfinderDesk-v1.0.0.zip.sha256"
           max_bytes = 50 * 1024 * 1024
 
           def digest(path):
@@ -75,13 +75,13 @@ jobs:
               print("Verified", len(found), "manifest members")
 
           if archive.is_file():
-              # Exact development archive wins, even when another ZIP exists.
+              # Exact formal archive wins, even when an older development ZIP exists.
               assert checksum.is_file() and checksum.stat().st_size <= 256
               expected, sep, filename = checksum.read_text(encoding="ascii").strip().partition("  ")
               assert sep and filename == archive.name and re.fullmatch("[a-f0-9]{64}", expected)
               actual = digest(archive)
-              assert actual == expected, "Development ZIP checksum mismatch"
-              print("Selected development archive SHA-256:", actual)
+              assert actual == expected, "Formal ZIP checksum mismatch"
+              print("Selected formal archive SHA-256:", actual)
               destination = Path(os.environ["RUNNER_TEMP"]) / "postwayfinder-source"
               destination.mkdir()
               with zipfile.ZipFile(archive) as z:
@@ -99,15 +99,15 @@ jobs:
                   z.extractall(destination)
               work = destination / "PostWayfinderDesk"
               verify_manifest(work, names)
-              assert (root / ".github/workflows/browser-ci.yml").read_bytes() == (work / ".github/workflows/browser-ci.yml").read_bytes(), "Root workflow differs from development archive"
+              assert (root / ".github/workflows/browser-ci.yml").read_bytes() == (work / ".github/workflows/browser-ci.yml").read_bytes(), "Root workflow differs from formal archive"
           else:
-              # A complete development source checkout is supported; never test an unrelated ZIP
-              # as if it were the development distribution.
+              # A complete formal source checkout is supported; never test an unrelated ZIP
+              # as if it were the formal distribution.
               work = root
-              assert (work / "RELEASE-MANIFEST.sha256").is_file(), "Development archive or full development source absent"
+              assert (work / "RELEASE-MANIFEST.sha256").is_file(), "Formal archive or full formal source absent"
               verify_manifest(work)
-              print("Selected full development source checkout")
-          assert json.loads((work / "package.json").read_text())["version"] == "0.1.0"
+              print("Selected full formal source checkout")
+          assert json.loads((work / "package.json").read_text())["version"] == "1.0.0"
           with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as f:
               f.write("POSTWAYFINDER_WORKDIR=" + str(work) + chr(10))
           PY
